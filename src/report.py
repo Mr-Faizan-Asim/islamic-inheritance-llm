@@ -91,8 +91,8 @@ if all(n in R for _, n, _ in ser):
     for j, (l, n, c) in enumerate(ser):
         for i, (t, _) in enumerate(SETS):
             v = acc(n, f"tuned_{t}"); x = i + (j - .5) * (w + .02)
-            ax.bar(x, v, w, color=c, label=l if i == 0 else None, zorder=2); ax.text(x, v + 1.6, f"{v:.1f}%", ha="center", color=INK, zorder=3, bbox=dict(fc="white", ec="none", pad=.6))
-    ax.set_xticks(range(3), [f"{l}\n{R[best]['scores'][f'tuned_{t}']['n']:,} questions" for t, l in SETS]); ax.set_ylim(0, 110); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+            ax.bar(x, v, w, color=c, label=l if i == 0 else None, zorder=2); ax.text(x, v + 2.2, f"{v:.1f}%", ha="center", color=INK, zorder=3, bbox=dict(fc="white", ec="none", pad=.3))
+    ax.set_xticks(range(3), [f"{l}\n{R[best]['scores'][f'tuned_{t}']['n']:,} questions" for t, l in SETS]); ax.set_ylim(0, 112); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
     ax.grid(axis="y", color=GRID, lw=.8, zorder=0); ax.tick_params(length=0)
     fig.suptitle("The same 1.7B model, tuned two ways", x=.02, ha="left", fontsize=13, fontweight="bold"); fig.legend(loc="upper left", bbox_to_anchor=(.01, .93), ncol=2, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, .88)); fig.savefig("transfer.png", dpi=160, facecolor="white"); plt.close(fig)

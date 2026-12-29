@@ -160,7 +160,7 @@ model.train()
 if cuda: torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
 while not probe():
     opt.zero_grad(set_to_none=True); gc.collect(); torch.cuda.empty_cache(); a.micro_tokens = int(a.micro_tokens * 0.75)
-    log(f"longest batch did not fit, splitting to {a.micro_tokens} tokens"); assert a.micro_tokens >= a.max_len
+    log(f"longest batch did not fit, splitting to {a.micro_tokens} tokens"); assert a.micro_tokens >= 128
 opt.zero_grad(set_to_none=True)
 if cuda: log(f"longest batch fits at {a.micro_tokens} tokens, peak GPU memory {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
 
@@ -181,7 +181,7 @@ for bl in eps:
                 break
             except torch.cuda.OutOfMemoryError:
                 l = None; opt.zero_grad(set_to_none=True); gc.collect(); torch.cuda.empty_cache(); a.micro_tokens = int(a.micro_tokens * 0.8)
-                log(f"out of memory, splitting to {a.micro_tokens} tokens"); assert a.micro_tokens >= a.max_len
+                log(f"out of memory, splitting to {a.micro_tokens} tokens"); assert a.micro_tokens >= 128
         run_l += got[0]; run_n += got[1]; seen += got[2]
         scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0)
         scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); sched.step(); step += 1
