@@ -1,0 +1,93 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "name": "steps2-1.7B",
+  "args": {
+    "model": "Qwen/Qwen3-1.7B",
+    "name": "steps2-1.7B",
+    "mode": "steps",
+    "data": "train_round2.jsonl",
+    "init": "runs/steps-1.7B/adapter",
+    "baseline": false,
+    "think": 200,
+    "epochs": 1.0,
+    "bs": 16,
+    "micro_tokens": 2457,
+    "lr": 0.0001,
+    "r": 32,
+    "max_len": 1536,
+    "evals": 5,
+    "sets": "test,dev,fresh",
+    "shuffled": true,
+    "limit": 0
+  },
+  "scores": {
+    "tuned_test": {
+      "n": 1000,
+      "correct": 984,
+      "accuracy": 0.984,
+      "ci95": [
+        0.9741677180358003,
+        0.9901278441325738
+      ],
+      "Advanced": 0.978,
+      "Beginner": 0.99,
+      "unreadable": 0,
+      "minutes": 16.6,
+      "cut_off": 0
+    },
+    "tuned_dev": {
+      "n": 1000,
+      "correct": 716,
+      "accuracy": 0.716,
+      "ci95": [
+        0.6872653238598468,
+        0.7430814559508324
+      ],
+      "Advanced": 0.598,
+      "Beginner": 0.834,
+      "unreadable": 0,
+      "minutes": 2.9,
+      "cut_off": 0
+    },
+    "tuned_fresh": {
+      "n": 300,
+      "correct": 290,
+      "accuracy": 0.9666666666666667,
+      "ci95": [
+        0.9397375485424309,
+        0.9817952501263492
+      ],
+      "Fresh": 0.9666666666666667,
+      "unreadable": 0,
+      "minutes": 4.2,
+      "cut_off": 0
+    },
+    "tuned_test_shuffled": {
+      "n": 1000,
+      "correct": 985,
+      "accuracy": 0.985,
+      "ci95": [
+        0.9753988052083975,
+        0.9908891031628038
+      ],
+      "Advanced": 0.978,
+      "Beginner": 0.992,
+      "unreadable": 0,
+      "minutes": 16.6,
+      "cut_off": 0
+    }
+  },
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "trainable_params": 34865152,
+  "total_params": 1720574976,
+  "train_rows": 10137,
+  "with_reasoning": 6969,
+  "best_step": 630,
+  "best_val": 0.004431108670646199,
+  "train_minutes": 39.6,
+  "steps": 634,
+  "tokens_seen": 3448116,
+  "peak_gpu_gb": 14.9,
+  "total_minutes": 80.5
+}

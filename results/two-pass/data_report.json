@@ -1,0 +1,28 @@
+{
+  "raw": {
+    "train_calc": 10554,
+    "train_fatwa": 9446,
+    "dev": 1000,
+    "test": 1000
+  },
+  "fatwa_dropped_same_case_as_dev": 3152,
+  "fatwa_dropped_same_question": 2,
+  "test_cases_also_in_training": 0,
+  "reasoning_calc": {
+    "verified": 10486,
+    "ambiguous": 17,
+    "disagrees": 51
+  },
+  "reasoning_fatwa": {
+    "not read": 5092,
+    "verified": 1100,
+    "disagrees": 90,
+    "ambiguous": 8,
+    "error Unsupported": 2
+  },
+  "solver_alone_on_test": 0.994,
+  "train": 16282,
+  "train_with_reasoning": 11218,
+  "val": 400,
+  "fresh": 300
+}

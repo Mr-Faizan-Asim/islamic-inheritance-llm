@@ -1,0 +1,96 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "name": "answer-1.7B",
+  "args": {
+    "model": "Qwen/Qwen3-1.7B",
+    "name": "answer-1.7B",
+    "mode": "answer",
+    "data": "train.jsonl",
+    "init": "",
+    "baseline": true,
+    "think": 200,
+    "epochs": 2,
+    "bs": 16,
+    "micro_tokens": 4096,
+    "lr": 0.0002,
+    "r": 32,
+    "max_len": 1536,
+    "evals": 5,
+    "sets": "test,dev,fresh",
+    "shuffled": false,
+    "limit": 0
+  },
+  "scores": {
+    "base_direct_test": {
+      "n": 1000,
+      "correct": 232,
+      "accuracy": 0.232,
+      "ci95": [
+        0.20689299785357534,
+        0.25915821978873005
+      ],
+      "Advanced": 0.21,
+      "Beginner": 0.254,
+      "unreadable": 0,
+      "minutes": 0.7,
+      "cut_off": 0
+    },
+    "base_direct_dev": {
+      "n": 1000,
+      "correct": 214,
+      "accuracy": 0.214,
+      "ci95": [
+        0.18969965956953844,
+        0.24048932642187698
+      ],
+      "Advanced": 0.206,
+      "Beginner": 0.222,
+      "unreadable": 0,
+      "minutes": 0.6,
+      "cut_off": 0
+    },
+    "base_direct_fresh": {
+      "n": 300,
+      "correct": 98,
+      "accuracy": 0.32666666666666666,
+      "ci95": [
+        0.2760775592234982,
+        0.38163882984238345
+      ],
+      "Fresh": 0.32666666666666666,
+      "unreadable": 0,
+      "minutes": 0.2,
+      "cut_off": 0
+    },
+    "base_shots_test": {
+      "n": 1000,
+      "correct": 332,
+      "accuracy": 0.332,
+      "ci95": [
+        0.30350312476818714,
+        0.3617827131568402
+      ],
+      "Advanced": 0.312,
+      "Beginner": 0.352,
+      "unreadable": 60,
+      "minutes": 92.5,
+      "cut_off": 64
+    },
+    "base_think_test": {
+      "n": 200,
+      "correct": 7,
+      "accuracy": 0.035,
+      "ci95": [
+        0.017055324637357108,
+        0.07047146086668134
+      ],
+      "Advanced": 0.034482758620689655,
+      "Beginner": 0.035398230088495575,
+      "unreadable": 174,
+      "minutes": 92.4,
+      "cut_off": 194
+    }
+  },
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16"
+}
