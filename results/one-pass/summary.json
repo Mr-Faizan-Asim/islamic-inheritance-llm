@@ -1,0 +1,244 @@
+{
+  "data": {
+    "raw": {
+      "train_calc": 10554,
+      "train_fatwa": 9446,
+      "dev": 1000,
+      "test": 1000
+    },
+    "fatwa_dropped_same_case_as_dev": 3152,
+    "fatwa_dropped_same_question": 2,
+    "test_cases_also_in_training": 0,
+    "reasoning_calc": {
+      "verified": 10486,
+      "ambiguous": 17,
+      "disagrees": 51
+    },
+    "reasoning_fatwa": {
+      "not read": 5092,
+      "verified": 1100,
+      "disagrees": 90,
+      "ambiguous": 8,
+      "error Unsupported": 2
+    },
+    "solver_alone_on_test": 0.994,
+    "train": 16282,
+    "train_with_reasoning": 11218,
+    "val": 400,
+    "fresh": 300
+  },
+  "runs": {
+    "answer-1.7B": {
+      "model": "Qwen/Qwen3-1.7B",
+      "total_params": 1720574976,
+      "trainable_params": 34865152,
+      "train_rows": 16282,
+      "with_reasoning": 0,
+      "train_minutes": 34.1,
+      "peak_gpu_gb": 15.36,
+      "gpu": "Tesla T4",
+      "best_val": 0.05353950440660507,
+      "scores": {
+        "base_direct_test": {
+          "accuracy": 23.2,
+          "ci95": [
+            20.7,
+            25.9
+          ],
+          "n": 1000,
+          "cut_off": 0,
+          "unreadable": 0,
+          "Beginner": 25.4,
+          "Advanced": 21.0
+        },
+        "base_direct_dev": {
+          "accuracy": 21.4,
+          "ci95": [
+            19.0,
+            24.0
+          ],
+          "n": 1000,
+          "cut_off": 0,
+          "unreadable": 0,
+          "Beginner": 22.2,
+          "Advanced": 20.6
+        },
+        "base_direct_fresh": {
+          "accuracy": 32.7,
+          "ci95": [
+            27.6,
+            38.2
+          ],
+          "n": 300,
+          "cut_off": 0,
+          "unreadable": 0
+        },
+        "base_shots_test": {
+          "accuracy": 37.0,
+          "ci95": [
+            31.7,
+            42.6
+          ],
+          "n": 300,
+          "cut_off": 17,
+          "unreadable": 16,
+          "Beginner": 39.5,
+          "Advanced": 34.1
+        },
+        "tuned_test": {
+          "accuracy": 94.9,
+          "ci95": [
+            93.4,
+            96.1
+          ],
+          "n": 1000,
+          "cut_off": 0,
+          "unreadable": 0,
+          "Beginner": 94.6,
+          "Advanced": 95.2
+        },
+        "tuned_dev": {
+          "accuracy": 64.9,
+          "ci95": [
+            61.9,
+            67.8
+          ],
+          "n": 1000,
+          "cut_off": 0,
+          "unreadable": 0,
+          "Beginner": 78.6,
+          "Advanced": 51.2
+        },
+        "tuned_fresh": {
+          "accuracy": 37.7,
+          "ci95": [
+            32.4,
+            43.3
+          ],
+          "n": 300,
+          "cut_off": 0,
+          "unreadable": 0
+        }
+      }
+    },
+    "steps-1.7B": {
+      "model": "Qwen/Qwen3-1.7B",
+      "total_params": 1720574976,
+      "trainable_params": 34865152,
+      "train_rows": 16282,
+      "with_reasoning": 11218,
+      "train_minutes": 62.5,
+      "peak_gpu_gb": 15.36,
+      "gpu": "Tesla T4",
+      "best_val": 0.006084608349646588,
+      "scores": {
+        "tuned_test": {
+          "accuracy": 95.9,
+          "ci95": [
+            94.5,
+            97.0
+          ],
+          "n": 1000,
+          "cut_off": 0,
+          "unreadable": 0,
+          "Beginner": 98.8,
+          "Advanced": 93.0
+        },
+        "tuned_dev": {
+          "accuracy": 65.3,
+          "ci95": [
+            62.3,
+            68.2
+          ],
+          "n": 1000,
+          "cut_off": 0,
+          "unreadable": 0,
+          "Beginner": 79.0,
+          "Advanced": 51.6
+        },
+        "tuned_fresh": {
+          "accuracy": 90.0,
+          "ci95": [
+            86.1,
+            92.9
+          ],
+          "n": 300,
+          "cut_off": 0,
+          "unreadable": 0
+        }
+      },
+      "steps_check": {
+        "test": {
+          "right answer, sound steps": 785,
+          "wrong answer, faulty steps": 41,
+          "right answer, faulty steps": 174
+        },
+        "fresh": {
+          "right answer, sound steps": 227,
+          "wrong answer, faulty steps": 29,
+          "right answer, faulty steps": 43,
+          "wrong answer, sound steps": 1
+        }
+      }
+    }
+  },
+  "by_question_type": {
+    "one_held": {
+      "n": 115,
+      "answer-1.7B": 92.2,
+      "steps-1.7B": 93.9
+    },
+    "base": {
+      "n": 64,
+      "answer-1.7B": 100.0,
+      "steps-1.7B": 95.3
+    },
+    "all_person": {
+      "n": 41,
+      "answer-1.7B": 95.1,
+      "steps-1.7B": 97.6
+    },
+    "one_person": {
+      "n": 152,
+      "answer-1.7B": 91.4,
+      "steps-1.7B": 87.5
+    },
+    "one_share": {
+      "n": 417,
+      "answer-1.7B": 93.5,
+      "steps-1.7B": 98.6
+    },
+    "final": {
+      "n": 66,
+      "answer-1.7B": 100.0,
+      "steps-1.7B": 97.0
+    },
+    "all_shares": {
+      "n": 83,
+      "answer-1.7B": 100.0,
+      "steps-1.7B": 100.0
+    },
+    "all_held": {
+      "n": 62,
+      "answer-1.7B": 100.0,
+      "steps-1.7B": 95.2
+    }
+  },
+  "reasoning_vs_answer_only": {
+    "test": {
+      "fixed": 47,
+      "broken": 37,
+      "log10_p": -0.5
+    },
+    "dev": {
+      "fixed": 95,
+      "broken": 91,
+      "log10_p": -0.1
+    },
+    "fresh": {
+      "fixed": 171,
+      "broken": 14,
+      "log10_p": -34.8
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "name": "answer-1.7B",
+  "args": {
+    "model": "Qwen/Qwen3-1.7B",
+    "name": "answer-1.7B",
+    "mode": "answer",
+    "data": "train.jsonl",
+    "init": "",
+    "baseline": true,
+    "think": 0,
+    "shots": 300,
+    "epochs": 1.0,
+    "bs": 16,
+    "micro_tokens": 3072,
+    "lr": 0.0002,
+    "r": 32,
+    "max_len": 1536,
+    "evals": 5,
+    "sets": "test,dev,fresh",
+    "shuffled": false,
+    "limit": 0
+  },
+  "scores": {
+    "base_direct_test": {
+      "n": 1000,
+      "correct": 232,
+      "accuracy": 0.232,
+      "ci95": [
+        0.20689299785357534,
+        0.25915821978873005
+      ],
+      "Advanced": 0.21,
+      "Beginner": 0.254,
+      "unreadable": 0,
+      "minutes": 0.8,
+      "cut_off": 0
+    },
+    "base_direct_dev": {
+      "n": 1000,
+      "correct": 214,
+      "accuracy": 0.214,
+      "ci95": [
+        0.18969965956953844,
+        0.24048932642187698
+      ],
+      "Advanced": 0.206,
+      "Beginner": 0.222,
+      "unreadable": 0,
+      "minutes": 0.6,
+      "cut_off": 0
+    },
+    "base_direct_fresh": {
+      "n": 300,
+      "correct": 98,
+      "accuracy": 0.32666666666666666,
+      "ci95": [
+        0.2760775592234982,
+        0.38163882984238345
+      ],
+      "Fresh": 0.32666666666666666,
+      "unreadable": 0,
+      "minutes": 0.2,
+      "cut_off": 0
+    },
+    "base_shots_test": {
+      "n": 300,
+      "correct": 111,
+      "accuracy": 0.37,
+      "ci95": [
+        0.3173308011545093,
+        0.425956490644902
+      ],
+      "Advanced": 0.34057971014492755,
+      "Beginner": 0.3950617283950617,
+      "unreadable": 16,
+      "minutes": 8.5,
+      "cut_off": 17
+    },
+    "tuned_test": {
+      "n": 1000,
+      "correct": 949,
+      "accuracy": 0.949,
+      "ci95": [
+        0.9335641957120492,
+        0.9609992493573721
+      ],
+      "Advanced": 0.952,
+      "Beginner": 0.946,
+      "unreadable": 0,
+      "minutes": 0.8,
+      "cut_off": 0
+    },
+    "tuned_dev": {
+      "n": 1000,
+      "correct": 649,
+      "accuracy": 0.649,
+      "ci95": [
+        0.6188986423172609,
+        0.6779609419039948
+      ],
+      "Advanced": 0.512,
+      "Beginner": 0.786,
+      "unreadable": 0,
+      "minutes": 0.6,
+      "cut_off": 0
+    },
+    "tuned_fresh": {
+      "n": 300,
+      "correct": 113,
+      "accuracy": 0.37666666666666665,
+      "ci95": [
+        0.3237194319344521,
+        0.43273261413165603
+      ],
+      "Fresh": 0.37666666666666665,
+      "unreadable": 0,
+      "minutes": 0.2,
+      "cut_off": 0
+    }
+  },
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "trainable_params": 34865152,
+  "total_params": 1720574976,
+  "train_rows": 16282,
+  "with_reasoning": 0,
+  "best_step": 1015,
+  "best_val": 0.05353950440660507,
+  "train_minutes": 34.1,
+  "steps": 1018,
+  "tokens_seen": 3433386,
+  "peak_gpu_gb": 15.36,
+  "total_minutes": 46.7
+}

@@ -78,7 +78,7 @@ bars = [b for b in bars if b[1] is not None]
 fig, ax = plt.subplots(figsize=(9, .58 * len(bars) + 1.9)); ys = range(len(bars))[::-1]
 for y, (l, v, c) in zip(ys, bars):
     ax.barh(y, v, .62, color=c, zorder=2); ax.text(v + 1, y, f"{v:.1f}%", va="center", color=INK, fontweight="bold" if c == BLUE else None, zorder=4, bbox=dict(fc="white", ec="none", pad=1))
-for l, v in PUBLISHED: ax.axvline(v, color=INK2, lw=1, ls=(0, (4, 3)), zorder=1); ax.text(v, len(bars) - .38, f"{l.split(' (')[0]} {v}%", ha="center" if v < 90 else "right", va="bottom", fontsize=9.5, color=INK2)
+for l, v in PUBLISHED: ax.plot([v, v], [-.6, len(bars) - .5], color=INK2, lw=1, ls=(0, (4, 3)), zorder=1); ax.text(v, len(bars) - .4, f"{l.split(' (')[0]} {v}%", ha="center" if v < 90 else "right", va="bottom", fontsize=9.5, color=INK2)
 ax.set_yticks(list(ys), [b[0] for b in bars]); ax.set_xlim(0, 108); ax.set_ylim(-.6, len(bars) - .1); ax.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
 ax.tick_params(length=0); ax.spines["bottom"].set_visible(False)
 fig.suptitle("Correct answers on the official 1,000-question inheritance test", x=.02, ha="left", fontsize=13, fontweight="bold")
@@ -91,8 +91,8 @@ if all(n in R for _, n, _ in ser):
     for j, (l, n, c) in enumerate(ser):
         for i, (t, _) in enumerate(SETS):
             v = acc(n, f"tuned_{t}"); x = i + (j - .5) * (w + .02)
-            ax.bar(x, v, w, color=c, label=l if i == 0 else None, zorder=2); ax.text(x, v + 1.3, f"{v:.1f}%", ha="center", color=INK)
-    ax.set_xticks(range(3), [f"{l}\n{R[best]['scores'][f'tuned_{t}']['n']:,} questions" for t, l in SETS]); ax.set_ylim(0, 108); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+            ax.bar(x, v, w, color=c, label=l if i == 0 else None, zorder=2); ax.text(x, v + 1.6, f"{v:.1f}%", ha="center", color=INK, zorder=3, bbox=dict(fc="white", ec="none", pad=.6))
+    ax.set_xticks(range(3), [f"{l}\n{R[best]['scores'][f'tuned_{t}']['n']:,} questions" for t, l in SETS]); ax.set_ylim(0, 110); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
     ax.grid(axis="y", color=GRID, lw=.8, zorder=0); ax.tick_params(length=0)
     fig.suptitle("The same 1.7B model, tuned two ways", x=.02, ha="left", fontsize=13, fontweight="bold"); fig.legend(loc="upper left", bbox_to_anchor=(.01, .93), ncol=2, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, .88)); fig.savefig("transfer.png", dpi=160, facecolor="white"); plt.close(fig)

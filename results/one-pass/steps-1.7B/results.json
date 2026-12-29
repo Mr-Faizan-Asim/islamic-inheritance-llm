@@ -1,0 +1,80 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "name": "steps-1.7B",
+  "args": {
+    "model": "Qwen/Qwen3-1.7B",
+    "name": "steps-1.7B",
+    "mode": "steps",
+    "data": "train.jsonl",
+    "init": "",
+    "baseline": false,
+    "think": 0,
+    "shots": 300,
+    "epochs": 1.0,
+    "bs": 16,
+    "micro_tokens": 2457,
+    "lr": 0.0002,
+    "r": 32,
+    "max_len": 1536,
+    "evals": 5,
+    "sets": "test,dev,fresh",
+    "shuffled": false,
+    "limit": 0
+  },
+  "scores": {
+    "tuned_test": {
+      "n": 1000,
+      "correct": 959,
+      "accuracy": 0.959,
+      "ci95": [
+        0.944851711098596,
+        0.9696351959990975
+      ],
+      "Advanced": 0.93,
+      "Beginner": 0.988,
+      "unreadable": 0,
+      "minutes": 6.5,
+      "cut_off": 0
+    },
+    "tuned_dev": {
+      "n": 1000,
+      "correct": 653,
+      "accuracy": 0.653,
+      "ci95": [
+        0.6229614098725292,
+        0.6818675591600354
+      ],
+      "Advanced": 0.516,
+      "Beginner": 0.79,
+      "unreadable": 0,
+      "minutes": 1.0,
+      "cut_off": 0
+    },
+    "tuned_fresh": {
+      "n": 300,
+      "correct": 270,
+      "accuracy": 0.9,
+      "ci95": [
+        0.8608327216490345,
+        0.9290525343527771
+      ],
+      "Fresh": 0.9,
+      "unreadable": 0,
+      "minutes": 1.9,
+      "cut_off": 0
+    }
+  },
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "trainable_params": 34865152,
+  "total_params": 1720574976,
+  "train_rows": 16282,
+  "with_reasoning": 11218,
+  "best_step": 812,
+  "best_val": 0.006084608349646588,
+  "train_minutes": 62.5,
+  "steps": 1018,
+  "tokens_seen": 5889215,
+  "peak_gpu_gb": 15.36,
+  "total_minutes": 73.0
+}
