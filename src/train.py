@@ -11,7 +11,8 @@ ap.add_argument("--mode", choices=["answer", "steps"], required=True)
 ap.add_argument("--data", default="train.jsonl")
 ap.add_argument("--init", default="", help="continue from this adapter")
 ap.add_argument("--baseline", action="store_true", help="also score the untuned model")
-ap.add_argument("--think", type=int, default=200, help="test questions for the untuned model in thinking mode")
+ap.add_argument("--think", type=int, default=0, help="test questions for the untuned model in thinking mode")
+ap.add_argument("--shots", type=int, default=300, help="test questions for the untuned model with worked examples")
 ap.add_argument("--epochs", type=float, default=2)
 ap.add_argument("--bs", type=int, default=16)
 ap.add_argument("--micro_tokens", type=int, default=16384 if BIG else 4096, help="tokens per forward pass; larger batches are split")
@@ -68,8 +69,9 @@ def evaluate(m, tag, rows, how, shots=(), new=640):
 model = PeftModel.from_pretrained(base_model(a.model), a.init, is_trainable=True) if a.init else base_model(a.model)
 if a.baseline:
     for s, rows in sets.items(): evaluate(model, f"base_direct_{s}", rows, "letter")
-    evaluate(model, "base_shots_test", sets["test"], "steps", shots, new=768)
-    sub = random.Random(0).sample(sets["test"], min(a.think, len(sets["test"])))
+    few = random.Random(0).sample(sets["test"], min(a.shots, len(sets["test"])))
+    evaluate(model, "base_shots_test", few, "steps", shots, new=640)
+    sub = few[:a.think]
     if sub: evaluate(model, "base_think_test", sub, "think", new=3072)
 
 

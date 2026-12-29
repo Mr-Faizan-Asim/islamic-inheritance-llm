@@ -63,26 +63,37 @@ def batches(lengths, new, budget, cap):
 
 @torch.no_grad()
 def generate(m, tok, texts, new=640, budget=None, cap=None, log=print):
+    """Greedy decoding. Finished answers leave the batch at once, so nobody waits for the longest one."""
     budget, cap = budget or (200000 if BIG else 60000), cap or (256 if BIG else 96)
     tok.padding_side = "left"
     ids = [tok(t, add_special_tokens=False)["input_ids"] for t in texts]
-    stop = [tok.convert_tokens_to_ids("<|im_end|>"), tok.eos_token_id]
-    out, cut, t0, done, made = [""] * len(texts), [False] * len(texts), time.time(), 0, 0
+    stop = torch.tensor(sorted({tok.convert_tokens_to_ids("<|im_end|>"), tok.eos_token_id}), device=dev)
+    out, cut, t0, done, made = [""] * len(texts), [True] * len(texts), time.time(), 0, 0
     todo = batches([len(x) for x in ids], new, budget, cap)
     while todo:
         b = todo.pop(0)
-        enc = tok.pad(dict(input_ids=[ids[i] for i in b]), return_tensors="pt").to(dev)
         try:
-            g = m.generate(**enc, max_new_tokens=new, do_sample=False, temperature=None, top_p=None, top_k=None,
-                           eos_token_id=stop, pad_token_id=tok.pad_token_id)
+            enc = tok.pad(dict(input_ids=[ids[i] for i in b]), return_tensors="pt").to(dev)
+            att, x, cache = enc["attention_mask"], enc["input_ids"], None
+            pos = (att.cumsum(-1) - 1).clamp(min=0); live = torch.arange(len(b), device=dev); hist = [[] for _ in b]; ended = set()
+            for step in range(new):
+                r = m(input_ids=x, attention_mask=att, position_ids=pos, past_key_values=cache, use_cache=True, logits_to_keep=1)
+                cache = r.past_key_values; nxt = r.logits[:, -1].argmax(-1); fin = torch.isin(nxt, stop)
+                for j, t, f in zip(live.tolist(), nxt.tolist(), fin.tolist()):
+                    if j in ended: continue
+                    if f: ended.add(j)
+                    else: hist[j].append(t)
+                if len(ended) == len(b): break
+                pos = pos[:, -1:] + 1; att = torch.cat([att, att.new_ones(len(att), 1)], 1); x = nxt[:, None]
+                if len(b) - len(ended) <= 0.85 * len(live):
+                    k = torch.tensor([n for n, j in enumerate(live.tolist()) if j not in ended], device=dev)
+                    cache.batch_select_indices(k); live, x, att, pos = live[k], x[k], att[k], pos[k]
         except torch.cuda.OutOfMemoryError:
-            torch.cuda.empty_cache(); assert len(b) > 1
+            r = cache = None; torch.cuda.empty_cache(); assert len(b) > 1
             todo = [b[:len(b) // 2], b[len(b) // 2:]] + todo; continue
-        g = g[:, enc["input_ids"].shape[1]:]
-        for i, row in zip(b, g):
-            hit = [k for k, t in enumerate(row.tolist()) if t in stop]
-            cut[i] = not hit; made += hit[0] if hit else len(row)
-            out[i] = tok.decode(row, skip_special_tokens=True).strip("\n")
+        r = cache = None
+        for n, i in enumerate(b):
+            out[i], cut[i] = tok.decode(hist[n], skip_special_tokens=True).strip("\n"), n not in ended; made += len(hist[n])
         done += len(b); log(f"generated {done}/{len(texts)}, {made / (time.time() - t0):.0f} tokens/s")
     return out, cut
 
