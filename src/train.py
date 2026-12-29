@@ -11,10 +11,10 @@ ap.add_argument("--mode", choices=["answer", "steps"], required=True)
 ap.add_argument("--data", default="train.jsonl")
 ap.add_argument("--init", default="", help="continue from this adapter")
 ap.add_argument("--baseline", action="store_true", help="also score the untuned model")
-ap.add_argument("--think", type=int, default=300, help="test questions for the untuned model in thinking mode")
+ap.add_argument("--think", type=int, default=200, help="test questions for the untuned model in thinking mode")
 ap.add_argument("--epochs", type=float, default=2)
 ap.add_argument("--bs", type=int, default=16)
-ap.add_argument("--micro_tokens", type=int, default=4096)
+ap.add_argument("--micro_tokens", type=int, default=16384 if BIG else 4096, help="tokens per forward pass; larger batches are split")
 ap.add_argument("--lr", type=float, default=2e-4)
 ap.add_argument("--r", type=int, default=32)
 ap.add_argument("--max_len", type=int, default=1536)
@@ -42,7 +42,7 @@ if a.limit:
     train, val = train[:a.limit], val[:max(8, a.limit // 8)]
     sets = {k: v[:max(8, a.limit // 8)] for k, v in sets.items()}
 res = dict(model=a.model, name=a.name, args=vars(a), scores={})
-if cuda: res["gpu"] = torch.cuda.get_device_name(0)
+if cuda: res["gpu"], res["dtype"] = torch.cuda.get_device_name(0), str(dtype)
 
 
 def shuffled(row, rnd):
@@ -56,8 +56,7 @@ def evaluate(m, tag, rows, how, shots=(), new=640):
     if how == "letter":
         preds = pick_letter(m, tok, [prompt(tok, r, False, shots) for r in rows]); reps = [""] * len(rows); cut = [False] * len(rows)
     else:
-        reps, cut = generate(m, tok, [prompt(tok, r, True, shots, think=how == "think") for r in rows], new,
-                             budget=60000, log=log)
+        reps, cut = generate(m, tok, [prompt(tok, r, True, shots, think=how == "think") for r in rows], new, log=log)
         preds = [read_answer(x.split("</think>")[-1]) for x in reps]
     s = score(rows, preds); s.update(minutes=round((time.time() - t) / 60, 1), cut_off=sum(cut))
     res["scores"][tag] = s
@@ -131,8 +130,8 @@ total = max(1, int(len(eps[0]) * a.epochs)); warm = max(1, int(0.05 * total)); e
 res["train_rows"], res["with_reasoning"] = len(train), sum(bool(r.get("why")) for r in train) if steps else 0
 opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.01)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warm if s < warm else 0.05 + 0.475 * (1 + math.cos(math.pi * (s - warm) / max(1, total - warm))))
-scaler = torch.amp.GradScaler("cuda", enabled=cuda)
-amp = lambda: torch.autocast("cuda", dtype=torch.float16, enabled=cuda)
+scaler = torch.amp.GradScaler("cuda", enabled=cuda and not bf16)
+amp = lambda: torch.autocast("cuda", dtype=dtype, enabled=cuda)
 
 
 @torch.no_grad()

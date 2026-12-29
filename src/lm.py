@@ -8,7 +8,9 @@ from qias import LETTERS, SYSTEM, user_text, read_answer
 
 cuda = torch.cuda.is_available()
 dev = "cuda" if cuda else "cpu"
-dtype = torch.float16 if cuda else torch.float32
+bf16 = cuda and torch.cuda.is_bf16_supported(including_emulation=False)
+dtype = torch.bfloat16 if bf16 else torch.float16 if cuda else torch.float32
+BIG = cuda and torch.cuda.get_device_properties(0).total_memory > 30e9     # A100 class: larger batches
 ANSWER = "الجواب:"
 
 
@@ -60,7 +62,8 @@ def batches(lengths, new, budget, cap):
 
 
 @torch.no_grad()
-def generate(m, tok, texts, new=640, budget=60000, cap=96, log=print):
+def generate(m, tok, texts, new=640, budget=None, cap=None, log=print):
+    budget, cap = budget or (200000 if BIG else 60000), cap or (256 if BIG else 96)
     tok.padding_side = "left"
     ids = [tok(t, add_special_tokens=False)["input_ids"] for t in texts]
     stop = [tok.convert_tokens_to_ids("<|im_end|>"), tok.eos_token_id]
@@ -79,7 +82,7 @@ def generate(m, tok, texts, new=640, budget=60000, cap=96, log=print):
         for i, row in zip(b, g):
             hit = [k for k, t in enumerate(row.tolist()) if t in stop]
             cut[i] = not hit; made += hit[0] if hit else len(row)
-            out[i] = tok.decode(row, skip_special_tokens=True).strip()
+            out[i] = tok.decode(row, skip_special_tokens=True).strip("\n")
         done += len(b); log(f"generated {done}/{len(texts)}, {made / (time.time() - t0):.0f} tokens/s")
     return out, cut
 

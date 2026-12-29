@@ -261,5 +261,7 @@ def user_text(row, steps):
 
 
 def read_answer(text):
-    m = re.findall(r"الجواب\s*:?\s*\**\(?([A-F])", text)
+    """The final letter. Untuned models word the last line in many ways, so any clear final letter counts."""
+    m = re.findall(r"الجواب[^A-F\n]{0,40}\b([A-F])\b", text) or re.findall(r"boxed\{\s*(?:\\text\{)?\s*([A-F])\b", text)
+    m = m or re.findall(r"(?<![A-Za-z])([A-F])(?![A-Za-z])", text[-200:])
     return m[-1] if m else None
