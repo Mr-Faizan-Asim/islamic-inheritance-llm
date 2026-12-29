@@ -17,6 +17,8 @@ Islamic inheritance (ʿilm al-mawārīth) has exact answers: who inherits, who i
 
 The two-pass run was named the main result before its scores were seen. The fatwa questions are the official development set, with every training row about the same fatwa removed.
 
+![Correct answers on the official test](results/two-pass/accuracy.png)
+
 ![The same model tuned two ways, one pass each](results/one-pass/transfer.png)
 
 **What this shows**
@@ -56,6 +58,7 @@ Fine-tuning on answers alone teaches a model to guess the letter. Here the model
 | `src/train.py`, `src/lm.py` | LoRA training, generation and scoring |
 | `src/selftrain.py`, `src/selfcheck.py` | Second round: the model writes, the rule program checks |
 | `src/report.py` | Tables and charts from the saved answers |
+| `notebooks/` | The full run for Kaggle (two GPUs) and a shorter one for Colab (one GPU) |
 | `results/` | Scores, loss curves and every model answer |
 
 ## Run it

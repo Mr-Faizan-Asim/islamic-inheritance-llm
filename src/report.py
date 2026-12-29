@@ -60,39 +60,42 @@ if os.path.exists("test.jsonl"):
     summary["by_question_type"] = {k: dict(n=len(next(iter(v.values()))), **{n: round(100 * sum(x) / len(x), 1) for n, x in v.items()}) for k, v in by.items()}
 
 best = "steps2-1.7B" if "steps2-1.7B" in R else "steps-1.7B"
-if "answer-1.7B" in R and best in R:
+both = "tuned_test" in R.get("answer-1.7B", {}).get("scores", {}) and best in R
+if both:
     for t in ("test", "dev", "fresh"):
-        a, b = ([p["pred"] == p["label"] for p in P(n, f"tuned_{t}")] for n in ("answer-1.7B", best))
+        a, b = ([p["pred"] == p["label"] for p in P(n, f"tuned_{t}")] for n in ("answer-1.7B", "steps-1.7B"))
         u, d, lp = mcnemar(a, b); summary.setdefault("reasoning_vs_answer_only", {})[t] = dict(fixed=u, broken=d, log10_p=round(lp, 1))
 json.dump(summary, open("summary.json", "w"), indent=2)
 print(json.dumps(summary, indent=1))
 
 # Chart 1: official test, every setup
-bars = [("Untuned, answer directly", acc("answer-1.7B", "base_direct_test"), GREY),
-        ("Untuned, 3 worked examples", acc("answer-1.7B", "base_shots_test"), GREY),
-        ("Untuned, free thinking", acc("answer-1.7B", "base_think_test"), GREY),
-        ("Tuned on answers only", acc("answer-1.7B", "tuned_test"), GREY),
-        ("Tuned on checked reasoning, 0.6B", acc("steps-0.6B", "tuned_test"), BLUE),
-        ("Tuned on checked reasoning, 1.7B", acc(best, "tuned_test"), BLUE)]
+shots = "1.7B untuned, 3 worked examples"
+bars = [("1.7B untuned, answers directly", acc("answer-1.7B", "base_direct_test"), GREY),
+        (shots, acc("answer-1.7B", "base_shots_test"), GREY),
+        ("0.6B tuned on answers only", acc("answer-0.6B", "tuned_test"), GREY),
+        ("1.7B tuned on answers only", acc("answer-1.7B", "tuned_test"), GREY),
+        ("0.6B tuned on checked reasoning", acc("steps-0.6B", "tuned_test"), BLUE),
+        ("1.7B tuned on checked reasoning", acc("steps-1.7B", "tuned_test"), BLUE),
+        ("1.7B after the second round", acc("steps2-1.7B", "tuned_test"), BLUE)]
 bars = [b for b in bars if b[1] is not None]
-fig, ax = plt.subplots(figsize=(9, .58 * len(bars) + 1.9)); ys = range(len(bars))[::-1]
+fig, ax = plt.subplots(figsize=(9, .5 * len(bars) + 1.5)); ys = range(len(bars))[::-1]
 for y, (l, v, c) in zip(ys, bars):
     ax.barh(y, v, .62, color=c, zorder=2); ax.text(v + 1, y, f"{v:.1f}%", va="center", color=INK, fontweight="bold" if c == BLUE else None, zorder=4, bbox=dict(fc="white", ec="none", pad=1))
 for l, v in PUBLISHED: ax.plot([v, v], [-.6, len(bars) - .5], color=INK2, lw=1, ls=(0, (4, 3)), zorder=1); ax.text(v, len(bars) - .4, f"{l.split(' (')[0]} {v}%", ha="center" if v < 90 else "right", va="bottom", fontsize=9.5, color=INK2)
 ax.set_yticks(list(ys), [b[0] for b in bars]); ax.set_xlim(0, 108); ax.set_ylim(-.6, len(bars) - .1); ax.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
 ax.tick_params(length=0); ax.spines["bottom"].set_visible(False)
 fig.suptitle("Correct answers on the official 1,000-question inheritance test", x=.02, ha="left", fontsize=13, fontweight="bold")
-fig.tight_layout(rect=(0, 0, 1, .97)); fig.savefig("accuracy.png", dpi=160, facecolor="white"); plt.close(fig)
+fig.tight_layout(rect=(0, 0, 1, 1.02)); fig.savefig("accuracy.png", dpi=160, facecolor="white"); plt.close(fig)
 
 # Chart 2: does it carry over to other questions?
-ser = [("Tuned on answers only", "answer-1.7B", ORANGE), ("Tuned on checked reasoning", best, BLUE)]
-if all(n in R for _, n, _ in ser):
+ser = [("Tuned on answers only", "answer-1.7B", ORANGE), ("Tuned on checked reasoning", "steps-1.7B", BLUE)]
+if both:
     fig, ax = plt.subplots(figsize=(8.5, 4.4)); w = .34
     for j, (l, n, c) in enumerate(ser):
         for i, (t, _) in enumerate(SETS):
             v = acc(n, f"tuned_{t}"); x = i + (j - .5) * (w + .02)
             ax.bar(x, v, w, color=c, label=l if i == 0 else None, zorder=2); ax.text(x, v + 2.2, f"{v:.1f}%", ha="center", color=INK, zorder=3, bbox=dict(fc="white", ec="none", pad=.3))
-    ax.set_xticks(range(3), [f"{l}\n{R[best]['scores'][f'tuned_{t}']['n']:,} questions" for t, l in SETS]); ax.set_ylim(0, 112); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xticks(range(3), [f"{l}\n{R['steps-1.7B']['scores'][f'tuned_{t}']['n']:,} questions" for t, l in SETS]); ax.set_ylim(0, 112); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
     ax.grid(axis="y", color=GRID, lw=.8, zorder=0); ax.tick_params(length=0)
     fig.suptitle("The same 1.7B model, tuned two ways", x=.02, ha="left", fontsize=13, fontweight="bold"); fig.legend(loc="upper left", bbox_to_anchor=(.01, .93), ncol=2, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, .88)); fig.savefig("transfer.png", dpi=160, facecolor="white"); plt.close(fig)

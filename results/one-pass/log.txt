@@ -1,0 +1,103 @@
+python 3.13.18 | torch 2.14.1+cu130 | transformers 5.24.1 | peft 0.22.0
+GPU: Tesla T4 15.6 GB
+[steps-1.7B    0.4m] trainable 34,865,152 of 1,720,574,976
+[steps-1.7B    0.7m] longest batch did not fit, splitting to 3072 tokens
+[steps-1.7B    0.9m] longest batch fits at 3072 tokens, peak GPU memory 15.1 GB
+[steps-1.7B    1.5m] step 0/1018 val 2.1599
+[steps-1.7B    3.6m] out of memory, splitting to 2457 tokens
+[steps-1.7B    7.0m] step 100/1018 train 0.0726 1488 tok/s, about 56 min left
+[steps-1.7B   12.5m] step 200/1018 train 0.0306 1585 tok/s, about 48 min left
+[steps-1.7B   13.3m] step 203 val 0.0204
+[steps-1.7B   18.9m] step 300/1018 train 0.0253 1559 tok/s, about 43 min left
+[steps-1.7B   24.7m] step 400/1018 train 0.0206 1593 tok/s, about 37 min left
+[steps-1.7B   25.6m] step 406 val 0.0156
+[steps-1.7B   30.9m] step 500/1018 train 0.0123 1577 tok/s, about 31 min left
+[steps-1.7B   36.3m] step 600/1018 train 0.0176 1597 tok/s, about 25 min left
+[steps-1.7B   37.4m] step 609 val 0.0100
+[steps-1.7B   42.7m] step 700/1018 train 0.0056 1586 tok/s, about 19 min left
+[steps-1.7B   48.9m] step 800/1018 train 0.0066 1600 tok/s, about 13 min left
+[steps-1.7B   50.4m] step 812 val 0.0061
+[steps-1.7B   55.7m] step 900/1018 train 0.0079 1592 tok/s, about 7 min left
+[steps-1.7B   61.1m] step 1000/1018 train 0.0066 1603 tok/s, about 1 min left
+[steps-1.7B   62.6m] step 1015 val 0.0061
+[steps-1.7B   62.7m] step 1018/1018 train 0.0069 1588 tok/s, about 0 min left
+[steps-1.7B   63.4m] step 1018 val 0.0061
+[steps-1.7B   64.1m] generated 44/1000, 334 tokens/s
+[steps-1.7B   64.7m] generated 98/1000, 358 tokens/s
+[steps-1.7B   65.1m] generated 159/1000, 398 tokens/s
+[steps-1.7B   65.5m] generated 225/1000, 420 tokens/s
+[steps-1.7B   66.0m] generated 295/1000, 427 tokens/s
+[steps-1.7B   66.4m] generated 366/1000, 449 tokens/s
+[steps-1.7B   66.8m] generated 437/1000, 454 tokens/s
+[steps-1.7B   67.2m] generated 508/1000, 464 tokens/s
+[steps-1.7B   67.7m] generated 580/1000, 469 tokens/s
+[steps-1.7B   68.1m] generated 652/1000, 476 tokens/s
+[steps-1.7B   68.5m] generated 724/1000, 480 tokens/s
+[steps-1.7B   68.9m] generated 797/1000, 490 tokens/s
+[steps-1.7B   69.4m] generated 870/1000, 503 tokens/s
+[steps-1.7B   69.7m] generated 944/1000, 511 tokens/s
+[steps-1.7B   70.0m] generated 1000/1000, 515 tokens/s
+[steps-1.7B   70.0m] SCORE tuned_test {'n': 1000, 'correct': 959, 'accuracy': 0.959, 'Advanced': 0.93, 'Beginner': 0.988, 'unreadable': 0, 'minutes': 6.5, 'cut_off': 0}
+[steps-1.7B   70.2m] generated 44/1000, 33 tokens/s
+[steps-1.7B   70.3m] generated 105/1000, 38 tokens/s
+[steps-1.7B   70.4m] generated 172/1000, 48 tokens/s
+[steps-1.7B   70.4m] generated 242/1000, 56 tokens/s
+[steps-1.7B   70.5m] generated 314/1000, 63 tokens/s
+[steps-1.7B   70.5m] generated 386/1000, 68 tokens/s
+[steps-1.7B   70.6m] generated 459/1000, 73 tokens/s
+[steps-1.7B   70.6m] generated 533/1000, 78 tokens/s
+[steps-1.7B   70.7m] generated 607/1000, 82 tokens/s
+[steps-1.7B   70.7m] generated 682/1000, 86 tokens/s
+[steps-1.7B   70.8m] generated 757/1000, 89 tokens/s
+[steps-1.7B   70.8m] generated 833/1000, 92 tokens/s
+[steps-1.7B   70.9m] generated 909/1000, 89 tokens/s
+[steps-1.7B   71.1m] generated 986/1000, 86 tokens/s
+[steps-1.7B   71.1m] generated 1000/1000, 87 tokens/s
+[steps-1.7B   71.1m] SCORE tuned_dev {'n': 1000, 'correct': 653, 'accuracy': 0.653, 'Advanced': 0.516, 'Beginner': 0.79, 'unreadable': 0, 'minutes': 1.0, 'cut_off': 0}
+[steps-1.7B   71.6m] generated 71/300, 724 tokens/s
+[steps-1.7B   72.0m] generated 143/300, 731 tokens/s
+[steps-1.7B   72.4m] generated 216/300, 728 tokens/s
+[steps-1.7B   72.8m] generated 290/300, 725 tokens/s
+[steps-1.7B   73.0m] generated 300/300, 666 tokens/s
+[steps-1.7B   73.0m] SCORE tuned_fresh {'n': 300, 'correct': 270, 'accuracy': 0.9, 'Fresh': 0.9, 'unreadable': 0, 'minutes': 1.9, 'cut_off': 0}
+[steps-1.7B   73.0m] done
+[answer-1.7B    1.1m] SCORE base_direct_test {'n': 1000, 'correct': 232, 'accuracy': 0.232, 'Advanced': 0.21, 'Beginner': 0.254, 'unreadable': 0, 'minutes': 0.8, 'cut_off': 0}
+[answer-1.7B    1.7m] SCORE base_direct_dev {'n': 1000, 'correct': 214, 'accuracy': 0.214, 'Advanced': 0.206, 'Beginner': 0.222, 'unreadable': 0, 'minutes': 0.6, 'cut_off': 0}
+[answer-1.7B    1.9m] SCORE base_direct_fresh {'n': 300, 'correct': 98, 'accuracy': 0.3267, 'Fresh': 0.3267, 'unreadable': 0, 'minutes': 0.2, 'cut_off': 0}
+[answer-1.7B    2.9m] generated 23/300, 149 tokens/s
+[answer-1.7B    3.7m] generated 50/300, 139 tokens/s
+[answer-1.7B    4.6m] generated 78/300, 149 tokens/s
+[answer-1.7B    5.4m] generated 107/300, 152 tokens/s
+[answer-1.7B    6.3m] generated 136/300, 153 tokens/s
+[answer-1.7B    7.1m] generated 165/300, 153 tokens/s
+[answer-1.7B    7.9m] generated 194/300, 149 tokens/s
+[answer-1.7B    8.8m] generated 223/300, 149 tokens/s
+[answer-1.7B    9.4m] generated 252/300, 151 tokens/s
+[answer-1.7B   10.0m] generated 281/300, 152 tokens/s
+[answer-1.7B   10.4m] generated 300/300, 152 tokens/s
+[answer-1.7B   10.4m] SCORE base_shots_test {'n': 300, 'correct': 111, 'accuracy': 0.37, 'Advanced': 0.3406, 'Beginner': 0.3951, 'unreadable': 16, 'minutes': 8.5, 'cut_off': 17}
+[answer-1.7B   10.4m] trainable 34,865,152 of 1,720,574,976
+[answer-1.7B   10.7m] longest batch did not fit, splitting to 3072 tokens
+[answer-1.7B   10.8m] longest batch fits at 3072 tokens, peak GPU memory 15.4 GB
+[answer-1.7B   11.2m] step 0/1018 val 8.2442
+[answer-1.7B   14.2m] step 100/1018 train 0.1837 1603 tok/s, about 31 min left
+[answer-1.7B   17.2m] step 200/1018 train 0.1470 1694 tok/s, about 26 min left
+[answer-1.7B   17.6m] step 203 val 0.1195
+[answer-1.7B   20.8m] step 300/1018 train 0.1493 1667 tok/s, about 24 min left
+[answer-1.7B   23.9m] step 400/1018 train 0.1085 1702 tok/s, about 20 min left
+[answer-1.7B   24.4m] step 406 val 0.0816
+[answer-1.7B   27.2m] step 500/1018 train 0.0976 1683 tok/s, about 17 min left
+[answer-1.7B   30.2m] step 600/1018 train 0.1044 1704 tok/s, about 14 min left
+[answer-1.7B   30.8m] step 609 val 0.0783
+[answer-1.7B   33.6m] step 700/1018 train 0.0774 1692 tok/s, about 10 min left
+[answer-1.7B   37.0m] step 800/1018 train 0.0682 1708 tok/s, about 7 min left
+[answer-1.7B   37.8m] step 812 val 0.0589
+[answer-1.7B   40.7m] step 900/1018 train 0.0687 1699 tok/s, about 4 min left
+[answer-1.7B   43.7m] step 1000/1018 train 0.0623 1711 tok/s, about 1 min left
+[answer-1.7B   44.5m] step 1015 val 0.0535
+[answer-1.7B   44.6m] step 1018/1018 train 0.0685 1694 tok/s, about 0 min left
+[answer-1.7B   44.9m] step 1018 val 0.0536
+[answer-1.7B   45.9m] SCORE tuned_test {'n': 1000, 'correct': 949, 'accuracy': 0.949, 'Advanced': 0.952, 'Beginner': 0.946, 'unreadable': 0, 'minutes': 0.8, 'cut_off': 0}
+[answer-1.7B   46.6m] SCORE tuned_dev {'n': 1000, 'correct': 649, 'accuracy': 0.649, 'Advanced': 0.512, 'Beginner': 0.786, 'unreadable': 0, 'minutes': 0.6, 'cut_off': 0}
+[answer-1.7B   46.7m] SCORE tuned_fresh {'n': 300, 'correct': 113, 'accuracy': 0.3767, 'Fresh': 0.3767, 'unreadable': 0, 'minutes': 0.2, 'cut_off': 0}
+[answer-1.7B   46.7m] done
