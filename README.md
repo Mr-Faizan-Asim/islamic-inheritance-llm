@@ -22,7 +22,7 @@ The fatwa questions are the official development set, with every training row ab
 - **The written reasoning is mostly sound.** On the official test, 78.5% of its workings match the rule program line for line. All 41 wrong answers contain a faulty step.
 - **Free-text fatwa questions are the weak point.** The model wrote out steps for only 3 of those 1,000 questions, so the two methods score the same there. The second round described below targets this.
 
-**Status:** these are the finished stages, run on one Colab T4. The full run (two passes, the second round, and Qwen3 0.6B) is in progress on Kaggle and will be added here.
+**Status:** these are the finished stages, run on one Colab T4. The full run (two passes, the second round, and Qwen3 0.6B) stopped early on Kaggle. Its results will be added once they are recovered or rerun.
 
 ## The idea
 

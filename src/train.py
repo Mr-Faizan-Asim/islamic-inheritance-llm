@@ -138,11 +138,23 @@ amp = lambda: torch.autocast("cuda", dtype=dtype, enabled=cuda)
 
 @torch.no_grad()
 def val_loss():
-    model.eval(); t = n = 0
-    for b in micro(enc_val) if a.micro_tokens else []:
-        with amp(): l, k = loss_sum(model, b)
-        t += l.item(); n += k
+    model.eval()
+    while True:
+        try:
+            t = n = 0
+            for b in micro(enc_val):
+                with amp(): l, k = loss_sum(model, b)
+                t += l.item(); n += k
+            break
+        except torch.cuda.OutOfMemoryError:
+            shrink()
     model.train(); return t / n
+
+
+def shrink():
+    """Free what can be freed and use smaller forward passes from here on. One row per pass is the floor."""
+    gc.collect(); torch.cuda.empty_cache(); a.micro_tokens = int(a.micro_tokens * 0.8)
+    log(f"out of memory, splitting to {a.micro_tokens} tokens"); assert a.micro_tokens >= 128
 
 
 def probe():
@@ -180,8 +192,7 @@ for bl in eps:
                     got[0] += l.item(); got[1] += k; got[2] += sum(len(x) for x, _ in b)
                 break
             except torch.cuda.OutOfMemoryError:
-                l = None; opt.zero_grad(set_to_none=True); gc.collect(); torch.cuda.empty_cache(); a.micro_tokens = int(a.micro_tokens * 0.8)
-                log(f"out of memory, splitting to {a.micro_tokens} tokens"); assert a.micro_tokens >= 128
+                l = None; opt.zero_grad(set_to_none=True); shrink()
         run_l += got[0]; run_n += got[1]; seen += got[2]
         scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0)
         scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); sched.step(); step += 1
