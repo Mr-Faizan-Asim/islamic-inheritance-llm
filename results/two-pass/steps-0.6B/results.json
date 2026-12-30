@@ -1,0 +1,94 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "name": "steps-0.6B",
+  "args": {
+    "model": "Qwen/Qwen3-0.6B",
+    "name": "steps-0.6B",
+    "mode": "steps",
+    "data": "train.jsonl",
+    "init": "",
+    "baseline": false,
+    "think": 0,
+    "shots": 300,
+    "epochs": 2,
+    "bs": 16,
+    "micro_tokens": 3072,
+    "lr": 0.0002,
+    "r": 32,
+    "max_len": 1536,
+    "evals": 5,
+    "sets": "test,dev,fresh",
+    "shuffled": true,
+    "limit": 0
+  },
+  "scores": {
+    "tuned_test": {
+      "n": 1000,
+      "correct": 978,
+      "accuracy": 0.978,
+      "ci95": [
+        0.9669140836251823,
+        0.9854274013262285
+      ],
+      "Advanced": 0.964,
+      "Beginner": 0.992,
+      "unreadable": 0,
+      "minutes": 7.8,
+      "cut_off": 0
+    },
+    "tuned_dev": {
+      "n": 1000,
+      "correct": 686,
+      "accuracy": 0.686,
+      "ci95": [
+        0.6565682399199135,
+        0.7140081538059494
+      ],
+      "Advanced": 0.554,
+      "Beginner": 0.818,
+      "unreadable": 0,
+      "minutes": 1.1,
+      "cut_off": 0
+    },
+    "tuned_fresh": {
+      "n": 300,
+      "correct": 280,
+      "accuracy": 0.9333333333333333,
+      "ci95": [
+        0.8992762041322797,
+        0.9564328232030161
+      ],
+      "Fresh": 0.9333333333333333,
+      "unreadable": 0,
+      "minutes": 2.5,
+      "cut_off": 0
+    },
+    "tuned_test_shuffled": {
+      "n": 1000,
+      "correct": 974,
+      "accuracy": 0.974,
+      "ci95": [
+        0.9621759154980226,
+        0.9821961846420793
+      ],
+      "Advanced": 0.96,
+      "Beginner": 0.988,
+      "unreadable": 0,
+      "minutes": 7.8,
+      "cut_off": 0
+    }
+  },
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "trainable_params": 20185088,
+  "total_params": 596049920,
+  "train_rows": 16282,
+  "with_reasoning": 11218,
+  "best_step": 2036,
+  "best_val": 0.004587063943792611,
+  "train_minutes": 67.1,
+  "steps": 2036,
+  "tokens_seen": 11778430,
+  "peak_gpu_gb": 15.12,
+  "total_minutes": 87.7
+}

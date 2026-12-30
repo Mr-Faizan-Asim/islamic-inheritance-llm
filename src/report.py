@@ -110,5 +110,5 @@ if names:
         ax.plot(*zip(*[(x["step"], x["val"]) for x in h if "val" in x]), color=ORANGE, lw=2, marker="o", ms=5, label="Validation")
         ax.set_yscale("log"); ax.set_title(n.replace("steps-", "Qwen3 "), loc="left", fontsize=11); ax.set_xlabel("Optimiser step"); ax.grid(axis="y", color=GRID, lw=.8); ax.tick_params(length=0)
     axs[0][0].set_ylabel("Loss per reply token (log scale)")
-    fig.suptitle("Training and validation loss", x=.02, ha="left", fontsize=13, fontweight="bold"); fig.legend(*axs[0][0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.01, .93), ncol=2, frameon=False)
+    fig.suptitle("Training and validation loss, tuned on checked reasoning", x=.02, ha="left", fontsize=13, fontweight="bold"); fig.legend(*axs[0][0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.01, .93), ncol=2, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, .87)); fig.savefig("loss.png", dpi=160, facecolor="white")

@@ -1,0 +1,94 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "name": "answer-0.6B",
+  "args": {
+    "model": "Qwen/Qwen3-0.6B",
+    "name": "answer-0.6B",
+    "mode": "answer",
+    "data": "train.jsonl",
+    "init": "",
+    "baseline": false,
+    "think": 0,
+    "shots": 300,
+    "epochs": 2,
+    "bs": 16,
+    "micro_tokens": 4096,
+    "lr": 0.0002,
+    "r": 32,
+    "max_len": 1536,
+    "evals": 5,
+    "sets": "test,dev,fresh",
+    "shuffled": true,
+    "limit": 0
+  },
+  "scores": {
+    "tuned_test": {
+      "n": 1000,
+      "correct": 952,
+      "accuracy": 0.952,
+      "ci95": [
+        0.9369335997915913,
+        0.9636068838863117
+      ],
+      "Advanced": 0.946,
+      "Beginner": 0.958,
+      "unreadable": 0,
+      "minutes": 0.4,
+      "cut_off": 0
+    },
+    "tuned_dev": {
+      "n": 1000,
+      "correct": 682,
+      "accuracy": 0.682,
+      "ci95": [
+        0.6524860173381151,
+        0.7101209915764389
+      ],
+      "Advanced": 0.57,
+      "Beginner": 0.794,
+      "unreadable": 0,
+      "minutes": 0.3,
+      "cut_off": 0
+    },
+    "tuned_fresh": {
+      "n": 300,
+      "correct": 114,
+      "accuracy": 0.38,
+      "ci95": [
+        0.32691781564606526,
+        0.43611660755339127
+      ],
+      "Fresh": 0.38,
+      "unreadable": 0,
+      "minutes": 0.1,
+      "cut_off": 0
+    },
+    "tuned_test_shuffled": {
+      "n": 1000,
+      "correct": 948,
+      "accuracy": 0.948,
+      "ci95": [
+        0.9324439406590116,
+        0.9601271582075824
+      ],
+      "Advanced": 0.936,
+      "Beginner": 0.96,
+      "unreadable": 0,
+      "minutes": 0.4,
+      "cut_off": 0
+    }
+  },
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "trainable_params": 20185088,
+  "total_params": 596049920,
+  "train_rows": 16282,
+  "with_reasoning": 0,
+  "best_step": 2036,
+  "best_val": 0.04615916288490553,
+  "train_minutes": 35.1,
+  "steps": 2036,
+  "tokens_seen": 6866772,
+  "peak_gpu_gb": 9.36,
+  "total_minutes": 36.9
+}

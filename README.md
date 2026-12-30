@@ -2,35 +2,47 @@
 
 Islamic inheritance (ʿilm al-mawārīth) has exact answers: who inherits, who is shut out, and how many shares each person gets. This project fine-tunes small open models (Qwen3 0.6B and 1.7B) to work those answers out step by step in Arabic.
 
-**A 1.7B model that learned the steps gets 98.4% on the official 1,000-question test (95% interval 97.4 to 99.0). The system that won the 2025 shared task scored 97.2% with a model more than twice the size.**
+**Trained on checked reasoning, a 1.7B model gets 98.4% on the official 1,000-question test (95% interval 97.4 to 99.0), and a 0.6B model gets 97.8% (96.7 to 98.5). The system that won the 2025 shared task scored 97.2% with a tuned 4B model.**
 
-| Qwen3 1.7B | Official test (1,000) | Real fatwa questions (1,000) | Larger families (300) |
+| | Official test (1,000) | Real fatwa questions (1,000) | Larger families (300) |
 |---|---|---|---|
+| **Qwen3 1.7B** | | | |
 | Untuned, answers directly | 23.2% | 21.4% | 32.7% |
 | Untuned, with 3 worked examples | 33.2% | | |
-| **Two passes over the training data** | | | |
+| Tuned on answers only | 95.7% | **74.1%** | 39.7% |
 | Tuned on checked reasoning | 97.9% | 70.3% | 95.0% |
-| Then the second round | **98.4%** | **71.6%** | **96.7%** |
-| **One pass, separate run** | | | |
-| Tuned on answers only | 94.9% | 64.9% | 37.7% |
-| Tuned on checked reasoning | 95.9% | 65.3% | 90.0% |
+| Then the second round | **98.4%** | 71.6% | **96.7%** |
+| **Qwen3 0.6B** | | | |
+| Tuned on answers only | 95.2% | 68.2% | 38.0% |
+| Tuned on checked reasoning | 97.8% | 68.6% | 93.3% |
 
-The two-pass run was named the main result before its scores were seen. The fatwa questions are the official development set, with every training row about the same fatwa removed.
+Before the second round, every tuned model saw the same training questions twice. The fatwa questions are the official development set, with every training row about the same fatwa removed.
 
 ![Correct answers on the official test](results/two-pass/accuracy.png)
 
-![The same model tuned two ways, one pass each](results/one-pass/transfer.png)
+![The same 1.7B model tuned two ways](results/two-pass/transfer.png)
 
 **What this shows**
 
-- **Learning the steps carries over to bigger cases. Learning the answers does not.** Training cases have at most 5 people of one kind. With 6 to 9, the one-pass reasoning model got 90.0% and the one-pass answers-only model 37.7% (171 questions fixed, 14 broken, p < 0.001).
-- **On the official test alone the two methods look alike** (95.9% against 94.9% after one pass, p = 0.33). That test cannot tell them apart.
-- **A second pass over the data helped** on all three sets (official test: 28 fixed, 8 broken, p = 0.001).
-- **The second round added little.** It raised all three scores, but by amounts that could be chance (official test: 11 fixed, 6 broken, p = 0.33).
-- **The written reasoning is mostly sound.** 85% of the final model's workings on the official test match the rule program line for line. Putting the answer options in a different order leaves the score unchanged (98.5%).
-- **Free-text fatwa questions are the weak point.** The final model wrote out steps for only 57 of the 1,000, and got all 57 right. On the rest it answered straight away.
+- **Learning the steps carries over to bigger cases. Learning the answers does not.** Training cases have at most 5 people of one kind. With 6 to 9, the 1.7B reasoning model got 95.0% and the answers-only model 39.7% (170 questions fixed, 4 broken, p < 0.001). The 0.6B models show the same gap.
+- **It also wins on the official test,** by a smaller margin: 97.9% against 95.7% for 1.7B (p = 0.005) and 97.8% against 95.2% for 0.6B (p = 0.002).
+- **Small is enough here.** With checked reasoning, the 0.6B model is level with the 1.7B one on the official test (13 questions one way, 14 the other).
+- **On free-text fatwa questions, answers-only training is better.** The 1.7B answers-only model got 74.1% against 70.3% (p = 0.006). The reasoning models rarely wrote steps for these questions: 34 of 1,000 for 1.7B, all 34 right. On the rest they answered straight away, and less well than the model trained only to answer.
+- **The second round added little.** It raised all three scores, but by amounts that could be chance (official test: 11 fixed, 6 broken, p = 0.33). On fatwa questions it still sits below the answers-only model, 71.6% against 74.1% (p = 0.07).
+- **The written reasoning is mostly sound.** 85% of the final model's workings on the official test match the rule program line for line. Putting the answer options in a different order leaves its score unchanged (98.5%).
 
-**Still to come:** answers-only tuning with two passes, for a like-for-like comparison, and Qwen3 0.6B tuned both ways.
+p values come from an exact McNemar test on the same questions.
+
+### One pass over the data
+
+An earlier, separate run of the 1.7B model with one pass instead of two. The two-pass run was named the main result before its scores were seen.
+
+| Qwen3 1.7B, one pass | Official test | Real fatwa questions | Larger families |
+|---|---|---|---|
+| Tuned on answers only | 94.9% | 64.9% | 37.7% |
+| Tuned on checked reasoning | 95.9% | 65.3% | 90.0% |
+
+After one pass the two methods could not be told apart on the official test (p = 0.33) or the fatwa questions (p = 0.83). The second pass helped the reasoning model on all three sets, and the answers-only model mainly on fatwa questions.
 
 ## The idea
 
@@ -78,7 +90,8 @@ python src/train.py --model Qwen/Qwen3-1.7B --name steps-1.7B --mode steps
 - The larger-family questions were made for this project with the same rule program that wrote the training reasoning. They test whether the procedure carries over to bigger numbers, not agreement with an outside source.
 - The official test and most of the training reasoning come from the same question generator, so 98.4% does not mean 98.4% on any inheritance question. The fatwa score is the better guide to real wording.
 - Some official answer options give themselves away. A rule that never reads the question finds the right one 33% of the time overall, and 98% of the time for one question type.
-- Each score comes from one training run.
+- Each score comes from one training run. The two-pass models were trained in two Kaggle sessions on identical data.
+- Letting the untuned model think freely is not in the table. Cut off at 3,072 tokens, it finished only 6 of 200 questions, so that score would not be fair.
 - The 97.2% was scored in a competition where the test answers were hidden. Here they were public. They were not used for training or for choosing a model, but this is not an official entry, and later systems may have scored higher.
 
 This is a machine learning study, not a source of religious rulings. It follows the conventions of the QIAS data, and schools of law differ on some cases. Ask a qualified scholar about a real estate.
