@@ -55,7 +55,11 @@ Fine-tuning on answers alone teaches a model to guess the letter. Here the model
 
 ## Data
 
-[QIAS 2025](https://github.com/bouchekif/inheritance_evaluation) (Bouchekif et al., ArabicNLP 2025): 20,000 training, 1,000 development and 1,000 test questions, six options each. The question files are not copied here; the notebook downloads them.
+[QIAS 2025](https://github.com/bouchekif/inheritance_evaluation) (Bouchekif et al., ArabicNLP 2025): 20,000 training, 1,000 development and 1,000 test questions, six options each. The question files are not copied here; the notebook downloads them. The dataset belongs to its authors. If you use it, cite their paper:
+
+> Abdessalam Bouchekif, Samer Rashwani, Heba Sbahi, Shahd Gaben, Mutaz Al-Khatib and Mohammed Ghaly. "Assessing Large Language Models on Islamic Legal Reasoning: Evidence from Inheritance Law Evaluation." Proceedings of the Third Arabic Natural Language Processing Conference (ArabicNLP 2025), Association for Computational Linguistics, November 2025.
+
+The base models are Qwen3 [0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) and [1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), released by the Qwen team under Apache 2.0.
 
 - No test case appears in training, even with the heirs in a different order.
 - 3,152 training rows that share a fatwa with a development question were removed.
